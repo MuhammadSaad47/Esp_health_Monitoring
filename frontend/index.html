@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Monitoring Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/plotly.js@2.26.0/dist/plotly.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <h1 class="dashboard-title">
+                <span class="title-icon">⚕</span>
+                Healthcare Monitoring System
+            </h1>
+            <div class="connection-status" id="connectionStatus">
+                <span class="status-indicator" id="statusIndicator"></span>
+                <span id="statusText">Connecting...</span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- ECG Waveform Section -->
+            <section class="card ecg-card">
+                <div class="card-header">
+                    <h2>ECG Waveform</h2>
+                    <div class="card-controls">
+                        <span class="control-label">Real-time • pulse-by-pulse</span>
+                        <button class="control-btn" id="ecgZoomIn">+</button>
+                        <button class="control-btn" id="ecgZoomOut">−</button>
+                        <button class="control-btn" id="ecgReset">⌂</button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <canvas id="ecgChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Vitals Panel -->
+            <section class="card vitals-card">
+                <div class="card-header">
+                    <h2>Vitals</h2>
+                    <button class="sample-btn" id="latestSampleBtn">Latest sample</button>
+                </div>
+                <div class="card-content">
+                    <div class="vitals-grid">
+                        <!-- Heart Rate -->
+                        <div class="vital-item">
+                            <div class="vital-label">Heart Rate</div>
+                            <div class="vital-value" id="heartRateValue">--</div>
+                            <div class="vital-unit">bpm</div>
+                            <div class="vital-status" id="heartRateStatus">--</div>
+                            <div class="vital-bar">
+                                <div class="bar-fill" id="heartRateBar"></div>
+                            </div>
+                        </div>
+
+                        <!-- SpO2 -->
+                        <div class="vital-item">
+                            <div class="vital-label">SpO2</div>
+                            <div class="vital-value" id="spo2Value">--</div>
+                            <div class="vital-unit">%</div>
+                            <div class="vital-status" id="spo2Status">--</div>
+                            <div class="vital-bar">
+                                <div class="bar-fill" id="spo2Bar"></div>
+                            </div>
+                        </div>
+
+                        <!-- Skin Temperature -->
+                        <div class="vital-item">
+                            <div class="vital-label">Skin Temp</div>
+                            <div class="vital-value" id="skinTempValue">--</div>
+                            <div class="vital-unit">°C</div>
+                            <div class="vital-status" id="skinTempStatus">--</div>
+                        </div>
+
+                        <!-- Body Temperature -->
+                        <div class="vital-item">
+                            <div class="vital-label">Body Temp</div>
+                            <div class="vital-value" id="bodyTempValue">--</div>
+                            <div class="vital-unit">°C</div>
+                            <div class="vital-status" id="bodyTempStatus">--</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vitals Trend -->
+            <section class="card trends-card">
+                <div class="card-header">
+                    <h2>Vitals Trend</h2>
+                    <button class="sample-btn" id="trendsTimeBtn">Last few minutes</button>
+                </div>
+                <div class="card-content">
+                    <div id="trendsChart"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
+
+
+
